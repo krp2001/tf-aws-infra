@@ -6,6 +6,8 @@ resource "random_id" "deployment" {
 # Local variables
 locals {
   deployment_id = random_id.deployment.hex
+
+  # Common tags applied to all resources
   common_tags = {
     Environment  = var.environment
     Owner        = var.owner
