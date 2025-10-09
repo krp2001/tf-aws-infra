@@ -1,6 +1,59 @@
-output "vpc_id" { value = aws_vpc.main.id }
-output "public_subnet_ids" { value = [for s in aws_subnet.public : s.id] }
-output "private_subnet_ids" { value = [for s in aws_subnet.private : s.id] }
-output "public_route_table_id" { value = aws_route_table.public.id }
-output "private_route_table_id" { value = aws_route_table.private.id }
-output "igw_id" { value = aws_internet_gateway.main.id }
+output "vpc_id" {
+  description = "ID of the VPC"
+  value       = aws_vpc.main.id
+}
+
+output "vpc_cidr" {
+  description = "CIDR block of the VPC"
+  value       = aws_vpc.main.cidr_block
+}
+
+output "public_subnet_ids" {
+  description = "List of public subnet IDs"
+  value       = aws_subnet.public[*].id
+}
+
+output "private_subnet_ids" {
+  description = "List of private subnet IDs"
+  value       = aws_subnet.private[*].id
+}
+
+output "public_subnet_cidrs" {
+  description = "CIDR blocks of public subnets"
+  value       = aws_subnet.public[*].cidr_block
+}
+
+output "private_subnet_cidrs" {
+  description = "CIDR blocks of private subnets"
+  value       = aws_subnet.private[*].cidr_block
+}
+
+output "availability_zones" {
+  description = "Availability zones used"
+  value       = distinct(aws_subnet.public[*].availability_zone)
+}
+
+output "public_route_table_id" {
+  description = "ID of the public route table"
+  value       = aws_route_table.public.id
+}
+
+output "private_route_table_id" {
+  description = "ID of the private route table"
+  value       = aws_route_table.private.id
+}
+
+output "igw_id" {
+  description = "ID of the Internet Gateway"
+  value       = aws_internet_gateway.main.id
+}
+
+output "deployment_id" {
+  description = "Unique deployment identifier"
+  value       = local.deployment_id
+}
+
+output "subnet_count" {
+  description = "Number of subnets created"
+  value       = var.subnet_count
+}

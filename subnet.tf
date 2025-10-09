@@ -1,9 +1,9 @@
-# Public Subnets (one in each of first 3 AZs)
+# Public Subnets - CIDR blocks automatically calculated
 resource "aws_subnet" "public" {
-  count                   = 3
+  count                   = var.subnet_count
   vpc_id                  = aws_vpc.main.id
-  cidr_block              = var.public_subnet_cidrs[count.index]
-  availability_zone       = data.aws_availability_zones.available.names[count.index]
+  cidr_block              = cidrsubnet(var.vpc_cidr, 8, count.index)
+  availability_zone       = data.aws_availability_zones.available.names[count.index % length(data.aws_availability_zones.available.names)]
   map_public_ip_on_launch = true
 
   tags = merge(local.common_tags, {
@@ -12,12 +12,12 @@ resource "aws_subnet" "public" {
   })
 }
 
-# Private Subnets (one in each of first 3 AZs)
+# Private Subnets 
 resource "aws_subnet" "private" {
-  count             = 3
+  count             = var.subnet_count
   vpc_id            = aws_vpc.main.id
-  cidr_block        = var.private_subnet_cidrs[count.index]
-  availability_zone = data.aws_availability_zones.available.names[count.index]
+  cidr_block        = cidrsubnet(var.vpc_cidr, 8, count.index + var.subnet_count)
+  availability_zone = data.aws_availability_zones.available.names[count.index % length(data.aws_availability_zones.available.names)]
 
   tags = merge(local.common_tags, {
     Name = "${var.vpc_name}-private-subnet-${count.index + 1}-${local.deployment_id}"

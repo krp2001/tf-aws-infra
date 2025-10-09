@@ -16,16 +16,14 @@ variable "vpc_name" {
   default     = "csye6225-vpc"
 }
 
-variable "public_subnet_cidrs" {
-  description = "CIDR blocks for public subnets"
-  type        = list(string)
-  default     = ["10.0.1.0/24", "10.0.2.0/24", "10.0.3.0/24"]
-}
-
-variable "private_subnet_cidrs" {
-  description = "CIDR blocks for private subnets"
-  type        = list(string)
-  default     = ["10.0.11.0/24", "10.0.12.0/24", "10.0.13.0/24"]
+variable "subnet_count" {
+  description = "Number of public and private subnets to create (each in different AZ)"
+  type        = number
+  default     = 3
+  validation {
+    condition     = var.subnet_count > 0 && var.subnet_count <= 10
+    error_message = "Subnet count must be between 1 and 10"
+  }
 }
 
 variable "environment" {
@@ -38,4 +36,10 @@ variable "owner" {
   description = "Owner tag for resources"
   type        = string
   default     = "csye6225-student"
+}
+
+variable "aws_profile" {
+  description = "AWS CLI profile to use"
+  type        = string
+  default     = "default"
 }
