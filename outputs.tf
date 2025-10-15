@@ -57,3 +57,28 @@ output "subnet_count" {
   description = "Number of subnets created"
   value       = var.subnet_count
 }
+
+output "instance_id" {
+  description = "ID of the EC2 instance"
+  value       = aws_instance.webapp.id
+}
+
+output "instance_public_ip" {
+  description = "Public IP of the EC2 instance"
+  value       = aws_instance.webapp.public_ip
+}
+
+output "instance_public_dns" {
+  description = "Public DNS of the EC2 instance"
+  value       = aws_instance.webapp.public_dns
+}
+
+output "application_security_group_id" {
+  description = "ID of the application security group"
+  value       = aws_security_group.application.id
+}
+
+output "ami_id" {
+  description = "AMI ID used for the instance"
+  value       = data.aws_ami.custom_ami.id
+}

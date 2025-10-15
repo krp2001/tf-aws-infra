@@ -43,3 +43,23 @@ variable "aws_profile" {
   type        = string
   default     = "default"
 }
+
+variable "ami_id" {
+  type = string
+}
+
+variable "app_port" {
+  type    = number
+  default = 8080
+}
+
+variable "key_name" {
+  type    = string
+  default = null
+}
+
+variable "instance_type" {
+  description = "EC2 instance type"
+  type        = string
+  default     = "t2.micro"
+}
