@@ -44,18 +44,18 @@ variable "aws_profile" {
   default     = "default"
 }
 
-variable "ami_id" { 
-  type = string 
+variable "ami_id" {
+  type = string
 }
 
-variable "app_port"   { 
-  type = number 
-  default = 8080 
+variable "app_port" {
+  type    = number
+  default = 8080
 }
 
-variable "key_name"   { 
-  type = string 
-  default = null 
+variable "key_name" {
+  type    = string
+  default = null
 }
 
 variable "instance_type" {
