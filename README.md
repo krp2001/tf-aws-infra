@@ -37,3 +37,49 @@ terraform destroy
 - 2 Route Tables (public and private)
 - 1 Public Route (0.0.0.0/0 → IGW)
 - 6 Route Table Associations
+
+
+## Assignment 05
+
+Terraform configuration for deploying AWS networking infrastructure and EC2 instances with custom AMIs.
+
+## Quick Start
+
+```bash
+# Initialize
+terraform init
+
+# Plan
+terraform plan -var-file="demo.tfvars"
+
+# Deploy
+terraform apply -var-file="demo.tfvars"
+
+# Destroy
+terraform destroy -var-file="demo.tfvars"
+```
+
+## Resources Created
+
+- 1 Application Security Group (ports 22, 80, 443, 8080)
+- 1 EC2 Instance with custom AMI
+
+
+## Testing
+
+```bash
+# Get instance IP
+terraform output instance_public_ip
+
+# Test health endpoint
+curl http://<instance-ip>:8080/healthz
+
+```
+
+## CI/CD
+
+GitHub Actions workflow validates Terraform code on every pull request:
+- `terraform fmt -check -recursive`
+- `terraform validate`
+
+Branch protection prevents merging if checks fail.
