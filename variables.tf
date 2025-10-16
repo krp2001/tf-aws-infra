@@ -44,10 +44,6 @@ variable "aws_profile" {
   default     = "default"
 }
 
-variable "ami_id" {
-  type = string
-}
-
 variable "app_port" {
   type    = number
   default = 8080
