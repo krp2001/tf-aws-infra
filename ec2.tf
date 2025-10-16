@@ -1,7 +1,7 @@
 # Data source to get the latest custom AMI
 data "aws_ami" "custom_ami" {
   most_recent = true
-  owners      = ["self"]
+  owners      = ["790702264352"]
 
   filter {
     name   = "name"
