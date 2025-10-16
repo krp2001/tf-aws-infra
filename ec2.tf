@@ -1,7 +1,7 @@
 # Data source to get the latest custom AMI
 data "aws_ami" "custom_ami" {
   most_recent = true
-  owners      = ["790702264352"]
+  owners      = var.environment == "demo" && var.dev_account_id != "" ? [var.dev_account_id] : ["self"]
 
   filter {
     name   = "name"

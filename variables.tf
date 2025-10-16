@@ -26,6 +26,13 @@ variable "subnet_count" {
   }
 }
 
+variable "dev_account_id" {
+  description = "DEV AWS account ID (required when environment=demo)"
+  type        = string
+  default     = ""
+  sensitive   = true
+}
+
 variable "environment" {
   description = "Environment name for resource tagging"
   type        = string
