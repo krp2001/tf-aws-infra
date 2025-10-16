@@ -29,7 +29,7 @@ variable "subnet_count" {
 variable "dev_account_id" {
   description = "DEV AWS account ID (required when environment=demo)"
   type        = string
-  default     = "" 
+  default     = ""
   sensitive   = true
 }
 
