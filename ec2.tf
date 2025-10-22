@@ -36,11 +36,23 @@ resource "aws_instance" "webapp" {
   # Disable accidental termination protection
   disable_api_termination = false
 
-  # User data script (systemd will start app automatically)
+  # User data - pass DB and S3 config
   user_data = <<-EOF
-              #!/bin/bash
-              # Application will start automatically via systemd
-              EOF
+    #!/bin/bash
+    rm -f /opt/webapp/.env
+    echo "DB_DIALECT=mysql" >> /opt/webapp/.env
+    echo "DB_HOST=${aws_db_instance.main.address}" >> /opt/webapp/.env
+    echo "DB_PORT=${aws_db_instance.main.port}" >> /opt/webapp/.env
+    echo "DB_NAME=${aws_db_instance.main.db_name}" >> /opt/webapp/.env
+    echo "DB_USER=${aws_db_instance.main.username}" >> /opt/webapp/.env
+    echo "DB_PASSWORD=${var.db_password}" >> /opt/webapp/.env
+    echo "AWS_REGION=${var.aws_region}" >> /opt/webapp/.env
+    echo "S3_BUCKET_NAME=${aws_s3_bucket.images.id}" >> /opt/webapp/.env
+    chown csye6225:csye6225 /opt/webapp/.env
+    chmod 600 /opt/webapp/.env
+    systemctl daemon-reload
+    systemctl restart webapp.service
+  EOF
 
   tags = {
     Name = "${var.vpc_name}-webapp-instance"
@@ -48,6 +60,8 @@ resource "aws_instance" "webapp" {
 
   depends_on = [
     aws_security_group.application,
-    aws_subnet.public
+    aws_subnet.public,
+    aws_db_instance.main,
+    aws_s3_bucket.images
   ]
 }

@@ -66,3 +66,9 @@ variable "instance_type" {
   type        = string
   default     = "t2.micro"
 }
+
+variable "db_password" {
+  description = "Password for RDS database"
+  type        = string
+  sensitive   = true
+}

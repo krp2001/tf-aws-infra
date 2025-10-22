@@ -82,3 +82,38 @@ output "ami_id" {
   description = "AMI ID used for the instance"
   value       = data.aws_ami.custom_ami.id
 }
+
+# S3 outputs
+output "s3_bucket_name" {
+  description = "S3 bucket name for image uploads"
+  value       = aws_s3_bucket.images.id
+}
+
+output "s3_bucket_arn" {
+  description = "S3 bucket ARN"
+  value       = aws_s3_bucket.images.arn
+}
+
+# IAM outputs
+output "iam_instance_profile_name" {
+  description = "IAM instance profile name"
+  value       = aws_iam_instance_profile.ec2_profile.name
+}
+
+output "iam_role_name" {
+  description = "IAM role name"
+  value       = aws_iam_role.ec2_s3_role.name
+}
+
+# RDS outputs
+output "rds_endpoint" {
+  description = "RDS instance endpoint"
+  value       = aws_db_instance.main.endpoint
+  sensitive   = true
+}
+
+output "rds_hostname" {
+  description = "RDS instance hostname"
+  value       = aws_db_instance.main.address
+  sensitive   = true
+}
