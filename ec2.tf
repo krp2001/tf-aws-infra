@@ -39,19 +39,19 @@ resource "aws_instance" "webapp" {
   # User data - pass DB and S3 config
   user_data = <<-EOF
     #!/bin/bash
-    rm -f /opt/webapp/.env
-    echo "DB_DIALECT=mysql" >> /opt/webapp/.env
-    echo "DB_HOST=${aws_db_instance.main.address}" >> /opt/webapp/.env
-    echo "DB_PORT=${aws_db_instance.main.port}" >> /opt/webapp/.env
-    echo "DB_NAME=${aws_db_instance.main.db_name}" >> /opt/webapp/.env
-    echo "DB_USER=${aws_db_instance.main.username}" >> /opt/webapp/.env
-    echo "DB_PASSWORD=${var.db_password}" >> /opt/webapp/.env
-    echo "AWS_REGION=${var.aws_region}" >> /opt/webapp/.env
-    echo "S3_BUCKET_NAME=${aws_s3_bucket.images.id}" >> /opt/webapp/.env
-    chown csye6225:csye6225 /opt/webapp/.env
-    chmod 600 /opt/webapp/.env
+    rm -f /opt/csye6225/.env
+    echo "DB_DIALECT=mysql" >> /opt/csye6225/.env
+    echo "DB_HOST=${aws_db_instance.main.address}" >> /opt/csye6225/.env
+    echo "DB_PORT=${aws_db_instance.main.port}" >> /opt/csye6225/.env
+    echo "DB_NAME=${aws_db_instance.main.db_name}" >> /opt/csye6225/.env
+    echo "DB_USER=${aws_db_instance.main.username}" >> /opt/csye6225/.env
+    echo "DB_PASSWORD=${var.db_password}" >> /opt/csye6225/.env
+    echo "AWS_REGION=${var.aws_region}" >> /opt/csye6225/.env
+    echo "S3_BUCKET_NAME=${aws_s3_bucket.images.id}" >> /opt/csye6225/.env
+    chown csye6225:csye6225 /opt/csye6225/.env
+    chmod 600 /opt/csye6225/.env
     systemctl daemon-reload
-    systemctl restart webapp.service
+    systemctl restart csye6225.service
   EOF
 
   tags = {
