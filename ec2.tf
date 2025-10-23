@@ -22,15 +22,19 @@ locals {
 
 # EC2 Instance
 resource "aws_instance" "webapp" {
-  ami           = data.aws_ami.custom_ami.id
+  ami           = local.selected_ami_id
   instance_type = var.instance_type
   key_name      = var.key_name
+
 
   # Launch in first public subnet
   subnet_id = aws_subnet.public[0].id
 
   # Attach application security group
   vpc_security_group_ids = [aws_security_group.application.id]
+
+  iam_instance_profile = aws_iam_instance_profile.ec2_profile.name
+
 
   # Root volume configuration
   root_block_device {
@@ -44,20 +48,50 @@ resource "aws_instance" "webapp" {
 
   # User data - pass DB and S3 config
   user_data = <<-EOF
-    #!/bin/bash
-    rm -f /opt/csye6225/.env
-    echo "DB_DIALECT=mysql" >> /opt/csye6225/.env
-    echo "DB_HOST=${aws_db_instance.main.address}" >> /opt/csye6225/.env
-    echo "DB_PORT=${aws_db_instance.main.port}" >> /opt/csye6225/.env
-    echo "DB_NAME=${aws_db_instance.main.db_name}" >> /opt/csye6225/.env
-    echo "DB_USER=${aws_db_instance.main.username}" >> /opt/csye6225/.env
-    echo "DB_PASSWORD=${var.db_password}" >> /opt/csye6225/.env
-    echo "AWS_REGION=${var.aws_region}" >> /opt/csye6225/.env
-    echo "S3_BUCKET_NAME=${aws_s3_bucket.images.id}" >> /opt/csye6225/.env
-    chown csye6225:csye6225 /opt/csye6225/.env
-    chmod 600 /opt/csye6225/.env
-    systemctl daemon-reload
-    systemctl restart csye6225.service
+  #!/bin/bash
+    
+  exec > >(tee /var/log/user-data.log)
+  exec 2>&1
+    
+  echo "User Data Started: $(date)"
+    
+  rm -f /opt/csye6225/.env
+  cat > /opt/csye6225/.env << 'ENVEOF'
+  NODE_ENV=production
+  PORT=8080
+  DB_DIALECT=mysql
+  DB_HOST=${aws_db_instance.main.address}
+  DB_PORT=${aws_db_instance.main.port}
+  DB_NAME=${aws_db_instance.main.db_name}
+  DB_USER=${aws_db_instance.main.username}
+  DB_PASSWORD=${var.db_password}
+  DB_CONNECTION_POOL_MAX=5
+  DB_CONNECTION_POOL_MIN=0
+  DB_ACQUIRE_TIMEOUT=30000
+  DB_IDLE_TIMEOUT=10000
+  HEALTH_CHECK_TABLE_NAME=health_checks
+  BCRYPT_COST=10
+  CACHE_CONTROL_HEADER=no-cache, no-store, must-revalidate
+  PRAGMA_HEADER=no-cache
+  CONTENT_TYPE_OPTIONS_HEADER=nosniff
+  ALLOW_HEADER=GET
+  AWS_REGION=${var.aws_region}
+  S3_BUCKET_NAME=${aws_s3_bucket.images.id}
+  ENVEOF
+    
+  chown csye6225:csye6225 /opt/csye6225/.env
+  chmod 600 /opt/csye6225/.env
+    
+  echo "Environment configured"
+  cat /opt/csye6225/.env
+    
+  systemctl daemon-reload
+  systemctl restart csye6225.service
+
+  sleep 3
+  systemctl status csye6225.service --no-pager || true
+    
+  echo "User Data Completed: $(date)"
   EOF
 
   tags = {
