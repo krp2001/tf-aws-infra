@@ -78,9 +78,29 @@ output "application_security_group_id" {
   value       = aws_security_group.application.id
 }
 
+# AMI outputs
 output "ami_id" {
-  description = "AMI ID used for the instance"
+  description = "AMI ID used for the instance (legacy output, use ami_id_used instead)"
   value       = data.aws_ami.custom_ami.id
+}
+
+output "ami_id_used" {
+  description = "AMI ID actually used for the EC2 instance deployment"
+  value       = local.selected_ami_id
+}
+
+output "ami_source" {
+  description = "Source of the AMI (user-specified or auto-latest)"
+  value       = var.ami_id != "" ? "User Specified: ${var.ami_id}" : "Auto-Selected Latest: ${data.aws_ami.custom_ami.id}"
+}
+
+output "latest_available_ami" {
+  description = "Latest available AMI details"
+  value = {
+    id            = data.aws_ami.custom_ami.id
+    name          = data.aws_ami.custom_ami.name
+    creation_date = data.aws_ami.custom_ami.creation_date
+  }
 }
 
 # S3 outputs

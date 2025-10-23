@@ -72,3 +72,14 @@ variable "db_password" {
   type        = string
   sensitive   = true
 }
+
+variable "ami_id" {
+  description = "Specific AMI ID to use for EC2 instance. If not provided, will use the latest available AMI"
+  type        = string
+}
+
+variable "ami_filter_name" {
+  description = "Filter pattern for AMI name when searching for latest AMI"
+  type        = string
+  default     = "csye6225_*"
+}
