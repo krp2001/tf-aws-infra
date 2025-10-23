@@ -83,3 +83,63 @@ GitHub Actions workflow validates Terraform code on every pull request:
 - `terraform validate`
 
 Branch protection prevents merging if checks fail.
+
+
+# Assignment 6
+
+## Architecture
+- **VPC**: Custom VPC with 3 public and 3 private subnets
+- **EC2**: Application server with IAM role for S3 access
+- **RDS**: MySQL in private subnet with custom parameter group
+- **S3**: UUID-named bucket with encryption and lifecycle policy
+
+## Quick Start
+```bash
+# Initialize
+terraform init
+
+# Deploy
+terraform plan
+terraform apply
+
+# View outputs
+terraform output
+```
+
+## Key Resources
+
+### VPC
+- CIDR: 10.0.0.0/16
+- 3 public subnets (EC2)
+- 3 private subnets (RDS)
+
+### EC2
+- Custom AMI with application
+- IAM instance profile for S3
+- User data configures RDS + S3
+- Security group: ports 22, 8080
+
+### RDS
+- MySQL 8.0, db.t3.micro
+- Private subnet, not internet accessible
+- Custom parameter group
+- Security group source: application SG
+
+### S3
+- UUID bucket name
+- AES256 encryption
+- Lifecycle: STANDARD → STANDARD_IA (30 days)
+- Private, force destroy enabled
+
+### IAM
+- Role: EC2-S3-Access-Role
+- Policy: PutObject, GetObject, DeleteObject, ListBucket
+
+## Outputs
+```bash
+terraform output instance_public_ip  # EC2 IP
+terraform output s3_bucket_name      # S3 bucket
+terraform output rds_endpoint        # RDS endpoint
+terraform output ami_id_used         # AMI used
+```
+
