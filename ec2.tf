@@ -141,12 +141,12 @@ resource "aws_instance" "webapp" {
   # # User data - pass DB and S3 config
   # user_data = <<-EOF
   # #!/bin/bash
-    
+
   # exec > >(tee /var/log/user-data.log)
   # exec 2>&1
-    
+
   # echo "User Data Started: $(date)"
-    
+
   # rm -f /opt/csye6225/.env
   # cat > /opt/csye6225/.env << 'ENVEOF'
   # NODE_ENV=production
@@ -170,19 +170,19 @@ resource "aws_instance" "webapp" {
   # AWS_REGION=${var.aws_region}
   # S3_BUCKET_NAME=${aws_s3_bucket.images.id}
   # ENVEOF
-    
+
   # chown csye6225:csye6225 /opt/csye6225/.env
   # chmod 600 /opt/csye6225/.env
-    
+
   # echo "Environment configured"
   # cat /opt/csye6225/.env
-    
+
   # systemctl daemon-reload
   # systemctl restart csye6225.service
 
   # sleep 3
   # systemctl status csye6225.service --no-pager || true
-    
+
   # echo "User Data Completed: $(date)"
   # EOF
 
