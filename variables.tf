@@ -84,7 +84,3 @@ variable "ami_filter_name" {
   default     = "csye6225_*"
 }
 
-variable "domain_name" {
-  description = "Domain name for Route53"
-  type        = string
-}
