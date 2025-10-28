@@ -59,8 +59,8 @@ resource "aws_instance" "webapp" {
   
   # Update environment file
   echo " Configuring application environment..."
-  rm -f /opt/csye6225/webapp/.env
-  cat > /opt/csye6225/webapp/.env << 'ENVEOF'
+  rm -f /opt/csye6225/.env
+  cat > /opt/csye6225/.env << 'ENVEOF'
   NODE_ENV=production
   PORT=8080
   DB_DIALECT=mysql
@@ -84,8 +84,8 @@ resource "aws_instance" "webapp" {
   S3_BUCKET_NAME=${aws_s3_bucket.images.id}
   ENVEOF
   
-  chown csye6225:csye6225 /opt/csye6225/webapp/.env
-  chmod 600 /opt/csye6225/webapp/.env
+  chown csye6225:csye6225 /opt/csye6225/.env
+  chmod 600 /opt/csye6225/.env
   echo " Environment configured"
   
   # Ensure log directories exist
