@@ -85,7 +85,7 @@ GitHub Actions workflow validates Terraform code on every pull request:
 Branch protection prevents merging if checks fail.
 
 
-# Assignment 6
+# Assignment 06
 
 ## Architecture
 - **VPC**: Custom VPC with 3 public and 3 private subnets
