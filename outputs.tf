@@ -138,13 +138,3 @@ output "rds_hostname" {
   sensitive   = true
 }
 
-# DNS outputs
-output "webapp_dns" {
-  description = "DNS name for the web application"
-  value       = aws_route53_record.webapp.name
-}
-
-output "webapp_url" {
-  description = "Full URL to access the application"
-  value       = "http://${aws_route53_record.webapp.name}:8080"
-}
