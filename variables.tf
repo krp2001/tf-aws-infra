@@ -67,11 +67,6 @@ variable "instance_type" {
   default     = "t2.micro"
 }
 
-variable "db_password" {
-  description = "Password for RDS database"
-  type        = string
-  sensitive   = true
-}
 
 variable "ami_id" {
   description = "Specific AMI ID to use for EC2 instance. If not provided, will use the latest available AMI"
@@ -82,5 +77,12 @@ variable "ami_filter_name" {
   description = "Filter pattern for AMI name when searching for latest AMI"
   type        = string
   default     = "csye6225_*"
+}
+
+# Generate a random password for RDS
+resource "random_password" "db_password" {
+  length  = 16
+  special = true
+  override_special = "!#$%&*()-_=+[]{}<>:?"
 }
 

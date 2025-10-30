@@ -68,7 +68,7 @@ resource "aws_instance" "webapp" {
   DB_PORT=${aws_db_instance.main.port}
   DB_NAME=${aws_db_instance.main.db_name}
   DB_USER=${aws_db_instance.main.username}
-  DB_PASSWORD=${var.db_password}
+  DB_PASSWORD=${random_password.db_password.result}
   DB_CONNECTION_POOL_MAX=5
   DB_CONNECTION_POOL_MIN=0
   DB_ACQUIRE_TIMEOUT=30000
