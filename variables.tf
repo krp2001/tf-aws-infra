@@ -81,8 +81,8 @@ variable "ami_filter_name" {
 
 # Generate a random password for RDS
 resource "random_password" "db_password" {
-  length  = 16
-  special = true
+  length           = 16
+  special          = true
   override_special = "!#$%&*()-_=+[]{}<>:?"
 }
 
