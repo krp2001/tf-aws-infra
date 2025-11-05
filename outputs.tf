@@ -58,20 +58,20 @@ output "subnet_count" {
   value       = var.subnet_count
 }
 
-output "instance_id" {
-  description = "ID of the EC2 instance"
-  value       = aws_instance.webapp.id
-}
+# output "instance_id" {
+#   description = "ID of the EC2 instance"
+#   value       = aws_instance.webapp.id
+# }
 
-output "instance_public_ip" {
-  description = "Public IP of the EC2 instance"
-  value       = aws_instance.webapp.public_ip
-}
+# output "instance_public_ip" {
+#   description = "Public IP of the EC2 instance"
+#   value       = aws_instance.webapp.public_ip
+# }
 
-output "instance_public_dns" {
-  description = "Public DNS of the EC2 instance"
-  value       = aws_instance.webapp.public_dns
-}
+# output "instance_public_dns" {
+#   description = "Public DNS of the EC2 instance"
+#   value       = aws_instance.webapp.public_dns
+# }
 
 output "application_security_group_id" {
   description = "ID of the application security group"
@@ -138,3 +138,22 @@ output "rds_hostname" {
   sensitive   = true
 }
 
+output "alb_dns_name" {
+  description = "DNS name of the load balancer"
+  value       = aws_lb.webapp_alb.dns_name
+}
+
+output "alb_zone_id" {
+  description = "Zone ID of the load balancer"
+  value       = aws_lb.webapp_alb.zone_id
+}
+
+output "asg_name" {
+  description = "Name of the Auto Scaling Group"
+  value       = aws_autoscaling_group.webapp_asg.name
+}
+
+output "target_group_arn" {
+  description = "ARN of the target group"
+  value       = aws_lb_target_group.webapp_tg.arn
+}
