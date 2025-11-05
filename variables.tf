@@ -86,3 +86,8 @@ resource "random_password" "db_password" {
   override_special = "!#$%&*()-_=+[]{}<>:?"
 }
 
+variable "domain_name" {
+  description = "Domain name for Route53 (e.g., dev.kathapatel.me or demo.kathapatel.me)"
+  type        = string
+  default     = ""
+}
