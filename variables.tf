@@ -91,3 +91,103 @@ variable "domain_name" {
   type        = string
   default     = ""
 }
+
+
+# Auto Scaling Group Variables
+variable "asg_min_size" {
+  description = "Minimum number of EC2 instances"
+  type        = number
+  default     = 3
+}
+
+variable "asg_max_size" {
+  description = "Maximum number of EC2 instances"
+  type        = number
+  default     = 5
+}
+
+variable "asg_desired_capacity" {
+  description = "Desired (initial) number of instances"
+  type        = number
+  default     = 3
+}
+
+variable "asg_default_cooldown" {
+  description = "Time (in seconds) to wait after scaling before another event"
+  type        = number
+  default     = 60
+}
+
+variable "asg_health_grace_period" {
+  description = "Grace period for health checks after launch"
+  type        = number
+  default     = 300
+}
+
+variable "asg_scale_up_adjustment" {
+  description = "Number of instances to add when scaling up"
+  type        = number
+  default     = 1
+}
+
+variable "asg_scale_down_adjustment" {
+  description = "Number of instances to remove when scaling down"
+  type        = number
+  default     = -1
+}
+
+variable "asg_policy_cooldown" {
+  description = "Cooldown period (seconds) for scaling policies"
+  type        = number
+  default     = 60
+}
+
+# CloudWatch Scale-Up Alarm Variables
+variable "scale_up_threshold" {
+  description = "CPU % threshold for scaling up"
+  type        = number
+  default     = 9
+}
+
+variable "scale_up_period" {
+  description = "CloudWatch period (seconds) for scale-up evaluation"
+  type        = number
+  default     = 120
+}
+
+variable "scale_up_eval_periods" {
+  description = "Number of consecutive periods required to trigger scale-up"
+  type        = number
+  default     = 2
+}
+
+variable "scale_up_statistic" {
+  description = "Statistic used for scale-up alarm (Average or Maximum)"
+  type        = string
+  default     = "Average"
+}
+
+# CloudWatch Scale-Down Alarm Variables
+variable "scale_down_threshold" {
+  description = "CPU % threshold for scaling down"
+  type        = number
+  default     = 4
+}
+
+variable "scale_down_period" {
+  description = "CloudWatch period (seconds) for scale-down evaluation"
+  type        = number
+  default     = 120
+}
+
+variable "scale_down_eval_periods" {
+  description = "Number of consecutive periods required to trigger scale-down"
+  type        = number
+  default     = 2
+}
+
+variable "scale_down_statistic" {
+  description = "Statistic used for scale-down alarm"
+  type        = string
+  default     = "Average"
+}
