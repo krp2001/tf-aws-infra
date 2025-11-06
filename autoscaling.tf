@@ -22,13 +22,13 @@ locals {
 
 # Auto Scaling Group
 resource "aws_autoscaling_group" "webapp_asg" {
-  name                      = "csye6225_asg"
-  desired_capacity          = 3
-  max_size                  = 5
-  min_size                  = 3
-  default_cooldown          = 60
+  name                      = "${var.vpc_name}-asg"
+  desired_capacity          = var.asg_desired_capacity
+  max_size                  = var.asg_max_size
+  min_size                  = var.asg_min_size
+  default_cooldown          = var.asg_default_cooldown
   health_check_type         = "ELB"
-  health_check_grace_period = 300
+  health_check_grace_period = var.asg_health_grace_period
 
   vpc_zone_identifier = aws_subnet.public[*].id
 
@@ -72,31 +72,31 @@ resource "aws_autoscaling_group" "webapp_asg" {
 # Scale Up Policy
 resource "aws_autoscaling_policy" "scale_up" {
   name                   = "scale_up_policy"
-  scaling_adjustment     = 1
+  scaling_adjustment     = var.asg_scale_up_adjustment
   adjustment_type        = "ChangeInCapacity"
-  cooldown               = 60
+  cooldown               = var.asg_policy_cooldown
   autoscaling_group_name = aws_autoscaling_group.webapp_asg.name
 }
 
 # Scale Down Policy
 resource "aws_autoscaling_policy" "scale_down" {
   name                   = "scale_down_policy"
-  scaling_adjustment     = -1
+  scaling_adjustment     = var.asg_scale_down_adjustment
   adjustment_type        = "ChangeInCapacity"
-  cooldown               = 60
+  cooldown               = var.asg_policy_cooldown
   autoscaling_group_name = aws_autoscaling_group.webapp_asg.name
 }
 
 # CloudWatch Alarm - Scale Up (CPU > 5%)
 resource "aws_cloudwatch_metric_alarm" "cpu_high" {
-  alarm_name          = "cpu_utilization_high"
+  alarm_name          = "${var.vpc_name}-cpu-high"
   comparison_operator = "GreaterThanThreshold"
-  evaluation_periods  = 3
+  evaluation_periods  = var.scale_up_eval_periods
   metric_name         = "CPUUtilization"
   namespace           = "AWS/EC2"
-  period              = 120
-  statistic           = "Average"
-  threshold           = 5
+  period              = var.scale_up_period
+  statistic           = var.scale_up_statistic
+  threshold           = var.scale_up_threshold
 
   dimensions = {
     AutoScalingGroupName = aws_autoscaling_group.webapp_asg.name
@@ -112,14 +112,14 @@ resource "aws_cloudwatch_metric_alarm" "cpu_high" {
 
 # CloudWatch Alarm - Scale Down (CPU < 3%)
 resource "aws_cloudwatch_metric_alarm" "cpu_low" {
-  alarm_name          = "cpu_utilization_low"
+  alarm_name          = "${var.vpc_name}-cpu-low"
   comparison_operator = "LessThanThreshold"
-  evaluation_periods  = 3
+  evaluation_periods  = var.scale_down_eval_periods
   metric_name         = "CPUUtilization"
   namespace           = "AWS/EC2"
-  period              = 120
-  statistic           = "Average"
-  threshold           = 3
+  period              = var.scale_down_period
+  statistic           = var.scale_down_statistic
+  threshold           = var.scale_down_threshold
 
   dimensions = {
     AutoScalingGroupName = aws_autoscaling_group.webapp_asg.name
