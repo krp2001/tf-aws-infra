@@ -15,7 +15,6 @@ data "aws_ami" "custom_ami" {
 }
 
 locals {
-  # Use provided AMI ID if not empty, otherwise use latest from data source
   selected_ami_id = var.ami_id != "" ? var.ami_id : data.aws_ami.custom_ami.id
   ami_source      = var.ami_id != "" ? "user-specified" : "auto-latest"
 }

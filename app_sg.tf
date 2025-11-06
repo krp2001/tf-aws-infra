@@ -6,10 +6,11 @@ resource "aws_security_group" "application" {
 
   # SSH from load balancer security group
   ingress {
-    description     = "SSH from load balancer"
-    from_port       = 22
-    to_port         = 22
-    protocol        = "tcp"
+    description = "SSH from load balancer"
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    # cidr_blocks = ["0.0.0.0/0"]
     security_groups = [aws_security_group.load_balancer.id]
   }
 
