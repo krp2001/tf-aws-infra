@@ -79,12 +79,6 @@ variable "ami_filter_name" {
   default     = "csye6225_*"
 }
 
-# Generate a random password for RDS
-resource "random_password" "db_password" {
-  length           = 16
-  special          = true
-  override_special = "!#$%&*()-_=+[]{}<>:?"
-}
 
 variable "domain_name" {
   description = "Domain name for Route53 (e.g., dev.kathapatel.me or demo.kathapatel.me)"

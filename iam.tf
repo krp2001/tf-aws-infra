@@ -66,3 +66,87 @@ resource "aws_iam_role_policy_attachment" "cloudwatch_agent" {
   role       = aws_iam_role.ec2_s3_role.name
   policy_arn = "arn:aws:iam::aws:policy/CloudWatchAgentServerPolicy"
 }
+
+# EC2 App permissions for SNS + Secrets + KMS
+resource "aws_iam_policy" "ec2_app_policy" {
+  name = "EC2-App-Policy-${var.environment}"
+  policy = jsonencode({
+    Version = "2012-10-17",
+    Statement = [
+      {
+        Effect = "Allow",
+        Action = [
+          "sns:Publish"
+        ],
+        Resource = [aws_sns_topic.user_signups.arn]
+      },
+      {
+        Effect = "Allow",
+        Action = [
+          "secretsmanager:GetSecretValue"
+        ],
+        Resource = "*"
+      },
+      {
+        Effect = "Allow",
+        Action = [
+          "kms:Decrypt"
+        ],
+        Resource = "*"
+      },
+      {
+        Effect = "Allow",
+        Action = [
+          "logs:CreateLogGroup",
+          "logs:CreateLogStream",
+          "logs:PutLogEvents"
+        ],
+        Resource = "*"
+      }
+    ]
+  })
+
+  tags = merge(local.common_tags, { Name = "EC2-App-Policy" })
+}
+
+resource "aws_iam_role_policy_attachment" "ec2_app_attach" {
+  role       = aws_iam_role.ec2_s3_role.name
+  policy_arn = aws_iam_policy.ec2_app_policy.arn
+}
+
+# IAM Role for Lambda email sender
+resource "aws_iam_role" "lambda_email_role" {
+  name = "Lambda-Email-Role-${var.environment}"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17",
+    Statement = [{
+      Effect    = "Allow",
+      Principal = { Service = "lambda.amazonaws.com" },
+      Action    = "sts:AssumeRole"
+    }]
+  })
+
+  tags = merge(local.common_tags, { Name = "Lambda-Email-Role" })
+}
+
+# Policy for SES, DynamoDB, SNS, and CloudWatch Logs
+resource "aws_iam_policy" "lambda_email_policy" {
+  name = "Lambda-Email-Policy-${var.environment}"
+  policy = jsonencode({
+    Version = "2012-10-17",
+    Statement = [
+      { Effect = "Allow", Action = ["ses:SendEmail", "ses:SendRawEmail"], Resource = "*" },
+      { Effect = "Allow", Action = ["dynamodb:PutItem", "dynamodb:GetItem"], Resource = "*" },
+      { Effect = "Allow", Action = ["sns:*"], Resource = "*" },
+      { Effect = "Allow", Action = ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"], Resource = "*" }
+    ]
+  })
+
+  tags = merge(local.common_tags, { Name = "Lambda-Email-Policy" })
+}
+
+resource "aws_iam_role_policy_attachment" "lambda_email_attach" {
+  role       = aws_iam_role.lambda_email_role.name
+  policy_arn = aws_iam_policy.lambda_email_policy.arn
+}
