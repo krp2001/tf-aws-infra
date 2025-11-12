@@ -186,3 +186,15 @@ variable "scale_down_statistic" {
   default     = "Average"
 }
 
+variable "sendgrid_api_key" {
+  description = "SendGrid API key for email service"
+  type        = string
+  sensitive   = true
+  default     = ""
+}
+
+variable "certificate_arn" {
+  description = "ACM Certificate ARN for HTTPS listener"
+  type        = string
+  default     = ""
+}

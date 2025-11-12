@@ -38,11 +38,34 @@ resource "aws_lb_target_group" "webapp_tg" {
   })
 }
 
-# Listener - HTTP
-resource "aws_lb_listener" "http" {
+# # Listener - HTTP
+# resource "aws_lb_listener" "http" {
+#   load_balancer_arn = aws_lb.webapp_alb.arn
+#   port              = 80
+#   protocol          = "HTTP"
+
+#   default_action {
+#     type             = "forward"
+#     target_group_arn = aws_lb_target_group.webapp_tg.arn
+#   }
+
+#   tags = merge(local.common_tags, {
+#     Name = "http-listener"
+#   })
+# }
+
+# HTTPS Listener
+resource "aws_lb_listener" "https" {
+  count             = var.certificate_arn != "" ? 1 : 0
   load_balancer_arn = aws_lb.webapp_alb.arn
-  port              = 80
-  protocol          = "HTTP"
+  port              = 443
+  protocol          = "HTTPS"
+  ssl_policy        = "ELBSecurityPolicy-2016-08"
+  certificate_arn   = var.certificate_arn
+
+  # For dev: use ACM certificate
+  # For demo: use imported certificate (data source)
+  # certificate_arn = var.environment == "dev" ? data.aws_acm_certificate.webapp[0].arn : data.aws_acm_certificate.imported[0].arn
 
   default_action {
     type             = "forward"
@@ -50,6 +73,6 @@ resource "aws_lb_listener" "http" {
   }
 
   tags = merge(local.common_tags, {
-    Name = "http-listener"
+    Name = "https-listener"
   })
 }
