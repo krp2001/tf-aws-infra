@@ -21,7 +21,7 @@ resource "aws_lambda_function" "email_sender" {
       REGION             = var.aws_region
       SENDGRID_SECRET_ID = "sendgrid/api_key"
       DB_SECRET_ARN      = aws_secretsmanager_secret.db_password.arn
-      DB_HOST            = aws_db_instance.main.address  # ⬅️ Add this
+      DB_HOST            = aws_db_instance.main.address # ⬅️ Add this
       DOMAIN_NAME        = var.domain_name
     }
   }
