@@ -114,42 +114,6 @@ resource "aws_iam_role_policy_attachment" "ec2_app_attach" {
   policy_arn = aws_iam_policy.ec2_app_policy.arn
 }
 
-# IAM Role for Lambda email sender
-resource "aws_iam_role" "lambda_email_role" {
-  name = "Lambda-Email-Role-${var.environment}"
-
-  assume_role_policy = jsonencode({
-    Version = "2012-10-17",
-    Statement = [{
-      Effect    = "Allow",
-      Principal = { Service = "lambda.amazonaws.com" },
-      Action    = "sts:AssumeRole"
-    }]
-  })
-
-  tags = merge(local.common_tags, { Name = "Lambda-Email-Role" })
-}
-
-# Policy for SES, DynamoDB, SNS, and CloudWatch Logs
-resource "aws_iam_policy" "lambda_email_policy" {
-  name = "Lambda-Email-Policy-${var.environment}"
-  policy = jsonencode({
-    Version = "2012-10-17",
-    Statement = [
-      { Effect = "Allow", Action = ["ses:SendEmail", "ses:SendRawEmail"], Resource = "*" },
-      { Effect = "Allow", Action = ["dynamodb:PutItem", "dynamodb:GetItem"], Resource = "*" },
-      { Effect = "Allow", Action = ["sns:*"], Resource = "*" },
-      { Effect = "Allow", Action = ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"], Resource = "*" }
-    ]
-  })
-
-  tags = merge(local.common_tags, { Name = "Lambda-Email-Policy" })
-}
-
-resource "aws_iam_role_policy_attachment" "lambda_email_attach" {
-  role       = aws_iam_role.lambda_email_role.name
-  policy_arn = aws_iam_policy.lambda_email_policy.arn
-}
 
 # Lambda IAM Role
 resource "aws_iam_role" "lambda_exec_role" {
@@ -200,7 +164,6 @@ resource "aws_iam_role_policy" "lambda_policy" {
         ]
         Resource = [
           "arn:aws:secretsmanager:${var.aws_region}:${data.aws_caller_identity.current.account_id}:secret:sendgrid/api_key*",
-          "arn:aws:secretsmanager:${var.aws_region}:${data.aws_caller_identity.current.account_id}:secret:webapp/db_password*"
         ]
       },
 
@@ -211,6 +174,16 @@ resource "aws_iam_role_policy" "lambda_policy" {
           "sns:Publish"
         ]
         Resource = "*"
+      },
+      {
+        # DynamoDB access
+        Effect = "Allow"
+        Action = [
+          "dynamodb:PutItem",
+          "dynamodb:GetItem",
+          "dynamodb:UpdateItem"
+        ]
+        Resource = aws_dynamodb_table.email_tracking.arn
       },
 
       {
@@ -225,9 +198,4 @@ resource "aws_iam_role_policy" "lambda_policy" {
       }
     ]
   })
-}
-
-resource "aws_iam_role_policy_attachment" "lambda_vpc_execution" {
-  role       = aws_iam_role.lambda_exec_role.name
-  policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
 }

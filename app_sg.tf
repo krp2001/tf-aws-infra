@@ -85,36 +85,4 @@ resource "aws_security_group" "load_balancer" {
   })
 }
 
-resource "aws_security_group" "lambda_sg" {
-  name   = "lambda-sg-${var.environment}"
-  vpc_id = aws_vpc.main.id
 
-  egress {
-    from_port       = 3306
-    to_port         = 3306
-    protocol        = "tcp"
-    security_groups = [aws_security_group.database.id]
-  }
-
-  egress {
-    from_port        = 443
-    to_port          = 443
-    protocol         = "tcp"
-    cidr_blocks      = ["0.0.0.0/0"]
-    ipv6_cidr_blocks = ["::/0"]
-
-  }
-
-  tags = merge(local.common_tags, { Name = "lambda-sg" })
-}
-
-
-# # Allow Lambda → RDS
-# resource "aws_security_group_rule" "lambda_to_rds" {
-#   type                     = "ingress"
-#   from_port                = 3306
-#   to_port                  = 3306
-#   protocol                 = "tcp"
-#   security_group_id        = aws_security_group.database.id
-#   source_security_group_id = aws_security_group.lambda_sg.id
-# }

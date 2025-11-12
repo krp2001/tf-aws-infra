@@ -32,6 +32,8 @@ resource "aws_launch_template" "webapp" {
     db_user    = aws_db_instance.main.username
     s3_bucket  = aws_s3_bucket.images.id
     aws_region = var.aws_region
+    environment   = var.environment           
+    sns_topic_arn = aws_sns_topic.user_signups.arn
   }))
 
   monitoring {
