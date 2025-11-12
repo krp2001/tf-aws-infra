@@ -62,7 +62,7 @@ resource "aws_lb_listener" "https" {
   protocol          = "HTTPS"
   ssl_policy        = "ELBSecurityPolicy-2016-08"
   certificate_arn   = var.certificate_arn
-  
+
   # For dev: use ACM certificate
   # For demo: use imported certificate (data source)
   # certificate_arn = var.environment == "dev" ? data.aws_acm_certificate.webapp[0].arn : data.aws_acm_certificate.imported[0].arn

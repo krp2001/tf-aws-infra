@@ -41,7 +41,7 @@ resource "aws_secretsmanager_secret" "sendgrid_api_key" {
   name                    = "sendgrid/api_key-${var.environment}"
   description             = "SendGrid API key for email service"
   kms_key_id              = aws_kms_key.kms_secrets.arn
-  recovery_window_in_days = 0  # Allows immediate deletion for dev
+  recovery_window_in_days = 0 # Allows immediate deletion for dev
 
   tags = merge(local.common_tags, {
     Name = "sendgrid-api-key"
@@ -56,6 +56,6 @@ resource "aws_secretsmanager_secret_version" "sendgrid_api_key_value" {
   })
 
   lifecycle {
-    ignore_changes = [secret_string]  # Prevents Terraform from overwriting manual updates
+    ignore_changes = [secret_string] # Prevents Terraform from overwriting manual updates
   }
 }
