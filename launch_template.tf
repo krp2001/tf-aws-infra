@@ -26,13 +26,12 @@ resource "aws_launch_template" "webapp" {
   }
 
   user_data = base64encode(templatefile("${path.module}/user_data.tftpl", {
-    db_host     = aws_db_instance.main.address
-    db_port     = aws_db_instance.main.port
-    db_name     = aws_db_instance.main.db_name
-    db_user     = aws_db_instance.main.username
-    db_password = random_password.db_password.result
-    s3_bucket   = aws_s3_bucket.images.id
-    aws_region  = var.aws_region
+    db_host    = aws_db_instance.main.address
+    db_port    = aws_db_instance.main.port
+    db_name    = aws_db_instance.main.db_name
+    db_user    = aws_db_instance.main.username
+    s3_bucket  = aws_s3_bucket.images.id
+    aws_region = var.aws_region
   }))
 
   monitoring {
