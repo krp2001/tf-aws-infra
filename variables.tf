@@ -185,3 +185,4 @@ variable "scale_down_statistic" {
   type        = string
   default     = "Average"
 }
+

@@ -6,10 +6,25 @@ exec 2>&1
 
 echo "User Data Started: $(date)"
 
-# Update environment file
-echo " Configuring application environment..."
+# Ensure AWS CLI is installed
+if ! command -v aws &> /dev/null; then
+  echo "Installing AWS CLI..."
+  apt-get update -y
+  apt-get install -y awscli jq
+fi
+
+# Fetch DB password securely from AWS Secrets Manager
+echo "Fetching DB password from Secrets Manager..."
+DB_PASSWORD=$(aws secretsmanager get-secret-value \
+  --secret-id webapp/db_password \
+  --region ${aws_region} \
+  --query SecretString \
+  --output text)
+
+# Create the environment file dynamically
+echo "Configuring application environment..."
 rm -f /opt/csye6225/.env
-cat > /opt/csye6225/.env << 'ENVEOF'
+cat > /opt/csye6225/.env << ENVEOF
 NODE_ENV=production
 PORT=8080
 DB_DIALECT=mysql
@@ -17,7 +32,7 @@ DB_HOST=${db_host}
 DB_PORT=${db_port}
 DB_NAME=${db_name}
 DB_USER=${db_user}
-DB_PASSWORD=${db_password}
+DB_PASSWORD=$${DB_PASSWORD}
 DB_CONNECTION_POOL_MAX=5
 DB_CONNECTION_POOL_MIN=0
 DB_ACQUIRE_TIMEOUT=30000

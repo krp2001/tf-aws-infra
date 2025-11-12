@@ -37,3 +37,9 @@ override.tf.json
 terraform.rc
 
 .terraform.lock.hcl
+
+
+# Lambda zips
+lambda.zip
+*.zip
+!lambda/placeholder.zip

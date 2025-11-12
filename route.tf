@@ -38,3 +38,17 @@ resource "aws_route_table_association" "private" {
   subnet_id      = aws_subnet.private[count.index].id
   route_table_id = aws_route_table.private.id
 }
+
+# Elastic IP for NAT
+resource "aws_eip" "nat" {
+  tags = merge(local.common_tags, {
+    Name = "${var.environment}-nat-eip"
+  })
+}
+
+# Add default route for private subnets
+resource "aws_route" "private_to_nat" {
+  route_table_id         = aws_route_table.private.id
+  destination_cidr_block = "0.0.0.0/0"
+  nat_gateway_id         = aws_nat_gateway.nat.id
+}
