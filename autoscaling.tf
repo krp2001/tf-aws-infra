@@ -38,6 +38,16 @@ resource "aws_autoscaling_group" "webapp_asg" {
     version = "$Latest"
   }
 
+  instance_refresh {
+    strategy = "Rolling"
+
+    preferences {
+      min_healthy_percentage = 100
+      instance_warmup        = 60
+    }
+  }
+
+
   tag {
     key                 = "Name"
     value               = "${var.vpc_name}-webapp-asg-instance"
