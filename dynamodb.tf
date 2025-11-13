@@ -29,7 +29,7 @@ resource "aws_dynamodb_table" "email_tracking" {
   }
 
   ttl {
-    attribute_name = "expiry_time"   # Lambda will write this
+    attribute_name = "expiry_time" # Lambda will write this
     enabled        = true
   }
 
