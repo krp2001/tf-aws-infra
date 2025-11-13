@@ -29,15 +29,29 @@ terraform apply
 terraform destroy
 ```
 
-## Resources Created
-- 1 VPC
-- 3 Public Subnets (across 3 AZs)
-- 3 Private Subnets (across 3 AZs)
-- 1 Internet Gateway
-- 2 Route Tables (public and private)
-- 1 Public Route (0.0.0.0/0 → IGW)
-- 6 Route Table Associations
-
+## Features
+ 
+- VPC with public and private subnets  
+- NAT Gateway + Internet Gateway  
+- Route tables and security groups  
+- RDS MySQL with storage encryption  
+- EC2 Auto Scaling Group with Launch Template  
+- Application Load Balancer with HTTPS  
+- DEV SSL certificate using ACM  
+- DEMO SSL certificate imported from external provider  
+- SNS topic for email events  
+- IAM roles and policies for WebApp + Lambda  
+- S3 bucket with KMS encryption  
+- Secret Manager with KMS-encrypted DB password  
+- CloudWatch Logs + Unified CloudWatch Agent  
+- Custom KMS keys for:
+  - EC2  
+  - RDS  
+  - S3  
+  - Secrets Manager  
+- Automatic AMI versioning through Launch Templates  
+ 
+---
 
 ## Assignment 05
 
@@ -143,3 +157,18 @@ terraform output rds_endpoint        # RDS endpoint
 terraform output ami_id_used         # AMI used
 ```
 
+## SSL Certificate Import (Demo)
+ 
+Required command:
+ 
+```bash
+aws acm import-certificate \
+  --certificate file://certificate.crt \
+  --private-key file://private.key \
+  --certificate-chain file://ca-bundle.crt \
+  --region us-east-1
+```
+ 
+This certificate is then attached to the Application Load Balancer.
+ 
+---
