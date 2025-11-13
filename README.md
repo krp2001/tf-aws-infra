@@ -2,7 +2,7 @@
 
 Terraform configuration for AWS networking infrastructure.
 
-## Assignment 04
+## Assignment04
 Creates VPC with public and private subnets across 3 availability zones.
 
 ## Prerequisites

@@ -38,21 +38,6 @@ resource "aws_lb_target_group" "webapp_tg" {
   })
 }
 
-# # Listener - HTTP
-# resource "aws_lb_listener" "http" {
-#   load_balancer_arn = aws_lb.webapp_alb.arn
-#   port              = 80
-#   protocol          = "HTTP"
-
-#   default_action {
-#     type             = "forward"
-#     target_group_arn = aws_lb_target_group.webapp_tg.arn
-#   }
-
-#   tags = merge(local.common_tags, {
-#     Name = "http-listener"
-#   })
-# }
 
 # HTTPS Listener
 resource "aws_lb_listener" "https" {
